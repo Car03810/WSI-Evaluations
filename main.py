@@ -1,2 +1,9 @@
 print("Hello")
 print("sonic is the best".title)
+
+def test_wsi_speed():
+  for i in range(0,10):
+    print(f"We are in step {i}")
+    
+    
+test_wsi_speed()
