@@ -11,3 +11,7 @@ test_wsi_speed()
 
 def second_function():
   print("Test")
+  
+  
+def print_no_lies():
+  print("Caro can read this")
