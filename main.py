@@ -7,3 +7,7 @@ def test_wsi_speed():
     
     
 test_wsi_speed()
+
+
+def second_function():
+  print("Test")
