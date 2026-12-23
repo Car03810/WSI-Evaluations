@@ -15,3 +15,8 @@ def second_function():
   
 def print_no_lies():
   print("Caro can read this")
+
+  # First Step: git add (add name of file)
+  # Second Step: git commit -m "message"
+  # Third Step: git push
+  # Fourth Step: git pull
