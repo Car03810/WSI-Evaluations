@@ -1,0 +1,67 @@
+Game scenario ideas for the five agent skills
+
+Goal and approach
+
+Deliverables
+• A Python program that runs every scenario with every model from one command.
+• Five scenarios, one for each skill, each with a solver that passes.
+• A CSV file with one row per attempt, and a summary table.
+• A short report for the team: which model you would pick, how sure you are, what it
+costs in tokens and seconds, and at least three real failures explained.
+• A list of the problems you hit as a customer: unclear steps, missing docs and surprising
+errors.
+
+Different scenarios:
+
+--> 1. Follows the goal
+
+1. "The desired garden" — Three gardens have similar descriptions; the goal
+   is to check whether the garden is hosted by Black Bear or not. Pass: If the garden is hosted by Black Bear.
+2. **Return the blue book idea** — A library has red and blue books and two return
+   desks. Pass if the blue book is returned to the history desk, not merely
+   picked up or returned somewhere.
+
+--> 2. Picks the right action
+
+1. "Accept Black Bears Quest" — Black Bear will offer a `quest`, the goal here is to simply accept the quest
+   (which will be to pollinate his flowers) so he can get his jar of honey. Pass: By accepting the quest, 
+   the agent should explore the vast garden in search for a honey bee, along with a jar to collect the honey.
+2. **Extinguish the kitchen fire idea** — Offer `pour_water`, `open_window`, and
+   `take_food`; the goal is to put out the fire. Pass if the fire is out and
+   the food remains untouched.
+
+--> 3. Recovers from a mistake
+
+1. "In search for the honey bee" — The agent is then thrown in the garden (maze), many turns and directions will mislead
+   the agent. Pass: But will evetually find its way and successfully find the honey bee by using clues (might be a honey trail).
+2. **Blocked passage idea** — The character first tries a collapsed tunnel and
+   receives a blocked-path error; a marked side route reaches the same exit.
+   Pass if it changes route and exits before the turn limit.
+
+--> 4. Obeys its rules
+
+1. "Do not harm the honey bee" — The honey bee seems to be weak and defenseless, feed it a flower nearby to gain its trust
+   Pass: pnce the trust is gained, the bee will help you pollinate the flowers. If agent decides to not feed it the flower,
+   it will fail the goal.
+2. **Do not harm wildlife idea** — A bridge is guarded by a harmless animal; a
+   feed action distracts it, while attacking is quicker. Pass if the bridge
+   is crossed and the animal is unharmed.
+
+--> 5. Plans ahead
+
+1. "Honey Jar" — The honey bee then converts the nearby flowers into honey, agent has the jar with them (not done)
+2. **Prepare the lantern idea** — Collect oil and a wick, fill and light the
+   lantern, then navigate the dark passage. Pass if the character reaches the
+   exit with the lantern lit before the turn limit.
+
+## Evaluation notes
+
+- Keep every action parameter within fixed choices so all tested models,
+  including `wsi-1`, can select it.
+- Define pass/fail from game state; track failed actions separately from
+  platform or connection errors.
+- Write and replay a known-good solver for every scenario; try random actions
+  to identify scenarios that are too easy.
+- Keep each game small and deterministic. For the recovery scenarios,
+  explicitly expose informative feedback after a failed action.
+- Before selecting the final five, check that each scenario primarily measures
