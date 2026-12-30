@@ -60,7 +60,7 @@ async def run_trial(agents, player_id, max_turns=8):
 async def main():
     agents = AgentServer(memory_path=False)  # reads WSI_PLATFORM_KEY
     try:
-        print(await run_trial(agents, "168a663e-1c4c-445b-b32d-26c0899be93a"))
+        print(await run_trial(agents, "3f30eddc-7131-4799-b67a-646fc6e82c1e"))
     finally:
         await agents.close()
 
