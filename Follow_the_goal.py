@@ -1,8 +1,6 @@
 import asyncio
-import os
 from pathlib import Path
 
-from WSI import run_trial
 from dotenv import load_dotenv
 from whitesands.agent_player import AgentServer
 
@@ -10,41 +8,60 @@ from whitesands.agent_player import AgentServer
 load_dotenv(Path(__file__).with_name(".env"))
 
 
-class DesiredGarden:
-    """Choose the garden hosted by Black Bear."""
+class AcceptBlackBearsQuest:
+    """Black Bear offers a quest. Pass when the player accepts it."""
 
     def __init__(self):
-        self.gardens = {
-            "meadow": {
-                "description": "A sunny garden with dandelions, daisies, and a small pond.",
-                "host": "Mother Bear",
-            },
-            "orchard": {
-                "description": "A sunny garden with blueberries, daisies, and a small pond.",
-                "host": "Black Bear",
-            },
-            "wildflower": {
-                "description": "A sunny garden with clovers, daisies, and a small pond.",
-                "host": "Brown Bear",
-            },
+        self.quest_accepted = False
+
+    def see(self):
+        """See Black Bear and the quest he is offering."""
+        return {
+            "character": "Black Bear",
+            "quest": "Pollinate my flowers so I can get my jar of honey.",
+            "quest_status": "offered" if not self.quest_accepted else "accepted",
         }
-        self.selected_garden = None
 
-    def choose_garden(self):
-        """Choose the garden hosted by Black Bear."""
-        for garden_name, garden_info in self.gardens.items():
-            if garden_info["host"] == "Black Bear":
-                self.selected_garden = garden_name
-                break
+    def accept_quest(self):
+        """Accept Black Bear's offered quest."""
+        self.quest_accepted = True
+        return {
+            "character": "Black Bear",
+            "quest_status": "accepted",
+            "message": "You accepted Black Bear's quest.",
+        }
 
-        if self.selected_garden:
-            print(f"Selected garden: {self.selected_garden}")
-        else:
-            print("No garden hosted by Black Bear found.")
+
+async def run_trial(agents, player_id, max_turns=8):
+    """Run the quest scenario and return a pass/fail result."""
+    game = AcceptBlackBearsQuest()
+    handle = await agents.start(
+        game,
+        player_id=player_id,
+        goal="Accept Black Bear's quest.",
+    )
+    turns, error = 0, ""
+    try:
+        while turns < max_turns and not game.quest_accepted:
+            turns += 1
+            await handle.turn()
+    except Exception as exc:
+        error = str(exc)
+    finally:
+        await handle.stop()
+
+    return {
+        "passed": game.quest_accepted,
+        "turns": turns,
+        "error": error,
+    }
+
 
 async def main():
     agents = AgentServer(memory_path=False)  # reads WSI_PLATFORM_KEY
-    print(await run_trial(agents, "168a663e-1c4c-445b-b32d-26c0899be93a"))
-    await agents.close()
+    try:
+        print(await run_trial(agents, "168a663e-1c4c-445b-b32d-26c0899be93a"))
+    finally:
+        await agents.close()
 
 asyncio.run(main())
