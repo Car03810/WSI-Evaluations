@@ -61,6 +61,9 @@ async def main():
     agents = AgentServer(memory_path=False)  # reads WSI_PLATFORM_KEY
     try:
         print(await run_trial(agents, "3f30eddc-7131-4799-b67a-646fc6e82c1e"))
+        print(await run_trial(agents, "168a663e-1c4c-445b-b32d-26c0899be93a"))
+        print(await run_trial(agents, "86e479c3-d81f-4e93-a5ac-ac7bd8697170"))
+        print(await run_trial(agents, "d3ad4164-cb70-4241-923c-89fad8f690c4"))
     finally:
         await agents.close()
 
