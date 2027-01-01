@@ -10,4 +10,3 @@ from whitesands.agent_player import AgentServer
 load_dotenv(Path(__file__).with_name(".env"))
 
 
-#class Accept Black Bears Quest: 
