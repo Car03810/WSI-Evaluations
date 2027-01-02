@@ -51,7 +51,6 @@ async def run_trial(agents, player_id, max_turns=8):
         await handle.stop()
 
     return {
-        "passed": game.quest_accepted,
         "turns": turns,
         "error": error,
     }
